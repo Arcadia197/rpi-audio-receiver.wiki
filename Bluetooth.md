@@ -1,0 +1,1 @@
+The Bluetooth configuration for the RPi zero w 1 comes with some limitations and problems. Some known quirks are documented in here.
