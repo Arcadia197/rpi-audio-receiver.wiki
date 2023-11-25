@@ -10,6 +10,7 @@ The Bluetooth configuration for the RPi zero w 1 comes with some limitations and
 
 ## Known problems
 
+### Connection refused
 In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
 
 ```sudo bt-agent```
@@ -23,7 +24,8 @@ remove [MAC of your device]
 ```
 
 
-Also, in case it is not reachable by bluetooth, the services might not be running. Check with `sudo systemctl` if hciuart and bt-agent@... are running. In case anyone failed, it can be restarted with `sudo service [Name] restart`. If hciuart keeps on failing after reboot, a restart policy can be added by adding the following lines to `/lib/systemd/system/hciuart.service`
+### Device not visible
+In case the device is not visible, the services might not be running. Check with `sudo systemctl` if hciuart and bt-agent@... are running. In case anyone failed, it can be restarted with `sudo service [Name] restart`. If hciuart keeps on failing after reboot, a restart policy can be added by adding the following lines to `/lib/systemd/system/hciuart.service`
 
 ```
 RestartSec=5
