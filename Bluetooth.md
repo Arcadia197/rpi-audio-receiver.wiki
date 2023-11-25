@@ -11,17 +11,9 @@ The Bluetooth configuration for the RPi zero w 1 comes with some limitations and
 ## Known problems
 
 ### Connection refused
-In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
+The RPi has difficulties to pair again with a device it has accepted previously (see [here](https://github.com/nicokaiser/rpi-audio-receiver/issues/99)). In case of problems with accepting the connections like this one or others (if the client asks you to accept a passcode), they can be added manually with
 
 ```sudo bt-agent```
-
-This might likely be the case, that the RPi has difficulties once it know a device which wants to repair again (see [here](https://github.com/nicokaiser/rpi-audio-receiver/issues/99)). Another way to circumvent this is to remove the existing device and then pair again, which should now work without troubles:
-
-```
-bluetoothctl
-devices
-remove [MAC of your device]
-```
 
 
 ### Device not visible
