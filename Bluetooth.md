@@ -10,7 +10,7 @@ The Bluetooth configuration for the RPi zero w 1 comes with some limitations and
 
 ## Known problems
 
-In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
+Some devices still require a code to be entered. In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
 
 ```sudo bt-agent```
 
