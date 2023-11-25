@@ -10,9 +10,18 @@ The Bluetooth configuration for the RPi zero w 1 comes with some limitations and
 
 ## Known problems
 
-Some devices still require a code to be entered. In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
+In case of problems with accepting the connections (if the client asks you to accept a passcode), they can be added manually with
 
 ```sudo bt-agent```
+
+This might likely be the case, that the RPi has difficulties once it know a device which wants to repair again (see [here](https://github.com/nicokaiser/rpi-audio-receiver/issues/99)). Another way to circumvent this is to remove the existing device and then pair again, which should now work without troubles:
+
+```
+bluetoothctl
+devices
+remove [MAC of your device]
+```
+
 
 Also, in case it is not reachable by bluetooth, the services might not be running. Check with `sudo systemctl` if hciuart and bt-agent@... are running. In case anyone failed, it can be restarted with `sudo service [Name] restart`. If hciuart keeps on failing after reboot, a restart policy can be added by adding the following lines to `/lib/systemd/system/hciuart.service`
 
